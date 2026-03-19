@@ -1,0 +1,1508 @@
+<!doctype html>
+<html lang="vi" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌸 Vườn Hoa Chăm Chỉ 🌸</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&amp;family=Quicksand:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+:root {
+  --bg: #FFF8F0;
+  --pink: #FF8FAB;
+  --green: #7EC8A0;
+  --yellow: #FFD166;
+  --blue: #83C5E8;
+  --purple: #C9A6E8;
+  --orange: #FFAB76;
+}
+html, body { height: 100%; margin: 0; font-family: 'Quicksand', sans-serif; }
+* { box-sizing: border-box; }
+
+/* Clouds */
+@keyframes floatCloud { 0%{transform:translateX(-120px)} 100%{transform:translateX(calc(100vw + 120px))} }
+.cloud {
+  position: fixed; top: 20px; opacity: 0.5; font-size: 60px; z-index: 0;
+  animation: floatCloud 25s linear infinite;
+}
+.cloud:nth-child(2) { top: 60px; animation-duration: 35s; animation-delay: 5s; font-size: 45px; opacity: 0.35; }
+.cloud:nth-child(3) { top: 100px; animation-duration: 30s; animation-delay: 12s; font-size: 50px; opacity: 0.4; }
+
+/* Butterfly */
+@keyframes flyButterfly {
+  0%{transform:translate(0,0) rotate(0deg)} 25%{transform:translate(80px,-40px) rotate(5deg)}
+  50%{transform:translate(160px,10px) rotate(-3deg)} 75%{transform:translate(80px,50px) rotate(4deg)}
+  100%{transform:translate(0,0) rotate(0deg)}
+}
+.butterfly { position: fixed; z-index: 1; animation: flyButterfly 12s ease-in-out infinite; pointer-events: none; }
+
+/* Flower bloom */
+@keyframes bloom {
+  0%{transform:scale(0) rotate(0deg);opacity:0}
+  50%{transform:scale(1.3) rotate(180deg);opacity:1}
+  100%{transform:scale(1) rotate(360deg);opacity:1}
+}
+.flower-bloom { animation: bloom 0.8s ease-out forwards; }
+
+/* Bounce */
+@keyframes bounce2 { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+.bounce-anim { animation: bounce2 2s ease-in-out infinite; }
+
+/* Sparkle */
+@keyframes sparkle { 0%,100%{opacity:0;transform:scale(0)} 50%{opacity:1;transform:scale(1)} }
+.sparkle { animation: sparkle 1.5s ease-in-out infinite; }
+
+/* Slide in */
+@keyframes slideUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+.slide-up { animation: slideUp 0.5s ease-out forwards; }
+
+/* Student card hover */
+.student-card { transition: transform 0.2s, box-shadow 0.2s; cursor: pointer; }
+.student-card:hover { transform: translateY(-4px) scale(1.03); box-shadow: 0 8px 25px rgba(0,0,0,0.12); }
+
+/* Crown glow */
+@keyframes crownGlow { 0%,100%{filter:drop-shadow(0 0 4px gold)} 50%{filter:drop-shadow(0 0 12px gold)} }
+.crown-glow { animation: crownGlow 2s ease-in-out infinite; }
+
+/* Toast */
+@keyframes toastIn { from{transform:translateY(100px);opacity:0} to{transform:translateY(0);opacity:1} }
+@keyframes toastOut { from{transform:translateY(0);opacity:1} to{transform:translateY(100px);opacity:0} }
+.toast-in { animation: toastIn 0.4s ease-out forwards; }
+.toast-out { animation: toastOut 0.4s ease-in forwards; }
+
+/* Modal */
+.modal-overlay { background: rgba(0,0,0,0.4); backdrop-filter: blur(4px); }
+
+/* Checkbox custom */
+.criteria-check { accent-color: var(--pink); width: 22px; height: 22px; cursor: pointer; }
+
+/* Scroll */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #fce4ec; border-radius: 4px; }
+::-webkit-scrollbar-thumb { background: var(--pink); border-radius: 4px; }
+
+/* Badge */
+.flower-badge {
+  position: absolute; top: -6px; right: -6px;
+  background: linear-gradient(135deg, #FF6B9D, #FF8FAB);
+  color: white; border-radius: 9999px;
+  min-width: 26px; height: 26px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700;
+  box-shadow: 0 2px 6px rgba(255,107,157,0.4);
+  border: 2px solid white;
+}
+
+/* Chibi avatar */
+.chibi-container { position: relative; width: 70px; height: 70px; margin: 0 auto; }
+.chibi-body {
+  width: 70px; height: 70px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 38px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+.chibi-boy { background: linear-gradient(135deg, #83C5E8, #5BA3D9); }
+.chibi-girl { background: linear-gradient(135deg, #FFB6C1, #FF8FAB); }
+
+/* Top badge */
+.top-badge {
+  position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+  font-size: 20px; z-index: 2;
+}
+
+/* Page transitions */
+.page { display: none; }
+.page.active { display: block; }
+
+/* Tab */
+.tab-btn { transition: all 0.2s; }
+.tab-btn.active { background: var(--pink); color: white; box-shadow: 0 3px 10px rgba(255,143,171,0.4); }
+
+/* Grass */
+.grass-bg {
+  background: linear-gradient(to top, #a8e6a3 0%, #c8f0c0 30%, transparent 60%);
+  position: fixed; bottom: 0; left: 0; right: 0; height: 120px; z-index: 0; pointer-events: none;
+}
+
+/* Loading spinner */
+@keyframes spin { to { transform: rotate(360deg); } }
+.spinner { width: 40px; height: 40px; border: 4px solid #fce4ec; border-top-color: var(--pink); border-radius: 50%; animation: spin 0.8s linear infinite; }
+
+/* Certificate */
+.certificate {
+  background: linear-gradient(135deg, #FFF8E1, #FFFDE7);
+  border: 4px double #FFD166;
+  border-radius: 16px;
+  position: relative;
+  overflow: hidden;
+}
+.certificate::before {
+  content: ''; position: absolute; inset: 8px;
+  border: 2px dashed #FFD166; border-radius: 12px; pointer-events: none;
+}
+
+/* Bee */
+@keyframes beeFly {
+  0%{transform:translate(0,0)} 25%{transform:translate(20px,-15px)}
+  50%{transform:translate(-10px,-25px)} 75%{transform:translate(-20px,-5px)}
+  100%{transform:translate(0,0)}
+}
+.bee { animation: beeFly 4s ease-in-out infinite; display: inline-block; }
+
+/* Date input */
+input[type="date"] {
+  font-family: 'Quicksand', sans-serif;
+  border: 2px solid #FFB6C1;
+  border-radius: 12px;
+  padding: 8px 14px;
+  font-size: 15px;
+  outline: none;
+  background: white;
+}
+input[type="date"]:focus { border-color: var(--pink); box-shadow: 0 0 0 3px rgba(255,143,171,0.2); }
+</style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full overflow-auto" style="background: var(--bg);"><!-- Decorations -->
+  <div class="cloud" style="left:-120px">
+   ☁️
+  </div>
+  <div class="cloud" style="left:-120px">
+   ☁️
+  </div>
+  <div class="cloud" style="left:-120px">
+   ☁️
+  </div>
+  <div class="butterfly" style="top:15%;left:10%">
+   🦋
+  </div>
+  <div class="butterfly" style="top:30%;right:15%;animation-delay:3s;animation-duration:15s">
+   🦋
+  </div>
+  <div class="grass-bg"></div><!-- Toast -->
+  <div id="toast-container" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[999]" style="display:none"></div><!-- Loading overlay -->
+  <div id="loading-overlay" class="fixed inset-0 z-[998] flex items-center justify-center modal-overlay" style="display:none">
+   <div class="bg-white rounded-3xl p-8 flex flex-col items-center gap-4 shadow-xl">
+    <div class="spinner"></div>
+    <p class="text-lg font-semibold" style="color:var(--pink)">Đang tải dữ liệu...</p>
+    <p class="text-sm text-gray-400">🌸 Vui lòng chờ nhé 🌸</p>
+   </div>
+  </div><!-- ======================== PAGE: GARDEN (MAIN) ======================== -->
+  <div id="page-garden" class="page active w-full relative z-10" style="min-height:100%;">
+   <div class="w-full max-w-4xl mx-auto px-3 py-4"><!-- Header -->
+    <header class="text-center mb-4 slide-up">
+     <div class="flex justify-center items-center gap-2 mb-1"><span class="bee text-2xl">🐝</span>
+      <h1 id="main-title" class="text-3xl md:text-4xl font-extrabold" style="font-family:'Baloo 2',cursive; color:var(--pink); text-shadow: 2px 2px 0 #FFD166;">🌸 VƯỜN HOA CHĂM CHỈ 🌸</h1><span class="bee text-2xl" style="animation-delay:1s">🐝</span>
+     </div>
+     <p class="text-sm text-gray-500 font-medium">Lớp mình cùng cố gắng mỗi ngày nào! 🌷</p><!-- Music toggle --> <button id="btn-music" onclick="toggleMusic()" class="mt-2 px-4 py-1.5 rounded-full text-sm font-bold shadow" style="background:var(--yellow);color:#7B5E00;"> 🔊 Nhạc nền </button>
+    </header><!-- Top 3 -->
+    <div id="top3-section" class="mb-5" style="display:none;">
+     <h2 class="text-center text-lg font-bold mb-3" style="color:var(--green);font-family:'Baloo 2',cursive;">🏆 TOP HOA THÁNG 🏆</h2>
+     <div id="top3-cards" class="flex justify-center gap-3 flex-wrap"></div>
+    </div><!-- Student grid -->
+    <div id="student-grid" class="grid grid-cols-4 sm:grid-cols-5 md:grid-cols-7 gap-3 mb-6"></div><!-- Top 10 -->
+    <div id="top10-section" class="mb-6" style="display:none;">
+     <div class="bg-white rounded-2xl p-4 shadow-lg border-2" style="border-color:var(--yellow);">
+      <h2 class="text-center text-lg font-bold mb-3" style="color:var(--orange);font-family:'Baloo 2',cursive;">🌟 BẢNG XẾP HẠNG TOP 10 🌟</h2>
+      <div id="top10-list"></div>
+     </div>
+    </div><!-- Teacher button -->
+    <div class="text-center mt-4 mb-8"><button onclick="showTeacherLogin()" class="px-5 py-2.5 rounded-full font-bold text-white shadow-lg" style="background: linear-gradient(135deg, var(--purple), #A67CD6);"> 🍎 Dành cho giáo viên </button>
+    </div>
+   </div>
+  </div><!-- ======================== MODAL: LOGIN ======================== -->
+  <div id="modal-login" class="fixed inset-0 z-50 flex items-center justify-center modal-overlay" style="display:none">
+   <div class="bg-white rounded-3xl p-6 w-80 max-w-[90%] shadow-2xl slide-up text-center">
+    <div class="text-5xl mb-3" id="login-avatar">
+     👦
+    </div>
+    <h3 id="login-name" class="text-xl font-bold mb-1" style="color:var(--pink);font-family:'Baloo 2',cursive;"></h3>
+    <p class="text-sm text-gray-400 mb-4">Nhập mật khẩu để vào vườn hoa của bạn</p><input id="login-password" type="password" placeholder="Mật khẩu..." class="w-full px-4 py-3 rounded-xl border-2 text-center text-lg font-bold mb-2 outline-none" style="border-color:var(--pink);" onkeydown="if(event.key==='Enter')attemptLogin()">
+    <p id="login-error" class="text-red-400 text-sm mb-3" style="display:none">Sai mật khẩu rồi! 😢</p>
+    <div class="flex gap-2"><button onclick="closeModal('modal-login')" class="flex-1 py-2.5 rounded-xl font-bold border-2" style="border-color:var(--pink);color:var(--pink);">Đóng</button> <button onclick="attemptLogin()" class="flex-1 py-2.5 rounded-xl font-bold text-white" style="background:var(--pink);">Vào 🌸</button>
+    </div>
+   </div>
+  </div><!-- ======================== PAGE: STUDENT PERSONAL ======================== -->
+  <div id="page-student" class="page w-full relative z-10" style="min-height:100%;">
+   <div class="w-full max-w-lg mx-auto px-3 py-4"><!-- Back --> <button onclick="showPage('page-garden')" class="mb-3 px-4 py-2 rounded-full font-bold text-sm shadow" style="background:white;color:var(--pink);border:2px solid var(--pink);"> ← Về vườn hoa </button> <!-- Profile header -->
+    <div class="bg-white rounded-3xl p-5 shadow-lg text-center mb-4 slide-up" style="border:2px solid var(--pink);">
+     <div class="chibi-container mx-auto mb-2">
+      <div id="profile-avatar" class="chibi-body chibi-boy text-4xl bounce-anim">
+       👦
+      </div>
+      <div id="profile-badge" class="flower-badge">
+       0
+      </div>
+     </div>
+     <h2 id="profile-name" class="text-2xl font-extrabold" style="color:var(--pink);font-family:'Baloo 2',cursive;"></h2>
+     <p id="profile-flowers" class="text-sm font-medium mt-1" style="color:var(--green);"></p>
+    </div><!-- Tabs -->
+    <div class="flex gap-2 mb-4 overflow-x-auto pb-1"><button onclick="switchStudentTab('checkin')" class="tab-btn px-4 py-2 rounded-full text-sm font-bold whitespace-nowrap active" style="background:var(--pink);color:white;">📝 Đánh giá</button> <button onclick="switchStudentTab('history')" class="tab-btn px-4 py-2 rounded-full text-sm font-bold whitespace-nowrap" style="background:#f0f0f0;color:#888;">📅 Lịch sử</button> <button onclick="switchStudentTab('cert')" class="tab-btn px-4 py-2 rounded-full text-sm font-bold whitespace-nowrap" style="background:#f0f0f0;color:#888;">🏅 Chứng nhận</button>
+    </div><!-- Tab: Check-in -->
+    <div id="tab-checkin" class="tab-content">
+     <div class="bg-white rounded-2xl p-4 shadow-lg mb-4">
+      <div class="flex items-center gap-3 mb-3"><label class="font-bold text-sm" style="color:var(--purple);">📅 Chọn ngày:</label> <input type="date" id="checkin-date" onchange="onDateChange()">
+      </div>
+      <p id="date-warning" class="text-sm text-red-400 mb-2" style="display:none"></p>
+      <p id="date-locked-msg" class="text-sm font-bold mb-2" style="display:none;color:var(--green);">🔒 Ngày này đã được lưu rồi!</p>
+      <div id="criteria-list" class="space-y-2.5 mb-4"></div>
+      <div id="criteria-summary" class="text-center mb-3">
+       <p class="text-sm text-gray-500">Đã chọn: <span id="criteria-count" class="font-bold" style="color:var(--pink)">0</span>/10 tiêu chí</p>
+       <p id="flower-result" class="text-sm font-bold mt-1" style="display:none"></p>
+      </div><button id="btn-save-day" onclick="saveDayData()" class="w-full py-3 rounded-xl font-bold text-white text-lg shadow-lg" style="background: linear-gradient(135deg, var(--pink), #FF6B9D);"> 💾 Lưu ngày </button>
+     </div>
+    </div><!-- Tab: History -->
+    <div id="tab-history" class="tab-content" style="display:none">
+     <div class="bg-white rounded-2xl p-4 shadow-lg">
+      <h3 class="font-bold mb-3" style="color:var(--purple);font-family:'Baloo 2',cursive;">📅 Lịch sử đánh giá</h3>
+      <div id="history-list" class="space-y-2"></div>
+      <p id="history-empty" class="text-center text-gray-400 text-sm py-4" style="display:none">Chưa có dữ liệu nào 🌱</p>
+     </div>
+    </div><!-- Tab: Certificate -->
+    <div id="tab-cert" class="tab-content" style="display:none">
+     <div id="cert-container"></div>
+    </div>
+   </div>
+  </div><!-- ======================== MODAL: TEACHER LOGIN ======================== -->
+  <div id="modal-teacher-login" class="fixed inset-0 z-50 flex items-center justify-center modal-overlay" style="display:none">
+   <div class="bg-white rounded-3xl p-6 w-80 max-w-[90%] shadow-2xl slide-up text-center">
+    <div class="text-5xl mb-3">
+     🍎
+    </div>
+    <h3 class="text-xl font-bold mb-1" style="color:var(--purple);font-family:'Baloo 2',cursive;">Trang Giáo Viên</h3>
+    <p class="text-sm text-gray-400 mb-4">Nhập mật khẩu giáo viên</p><input id="teacher-password" type="password" placeholder="Mật khẩu..." class="w-full px-4 py-3 rounded-xl border-2 text-center text-lg font-bold mb-2 outline-none" style="border-color:var(--purple);" onkeydown="if(event.key==='Enter')attemptTeacherLogin()">
+    <p id="teacher-login-error" class="text-red-400 text-sm mb-3" style="display:none">Sai mật khẩu! 🔒</p>
+    <div class="flex gap-2"><button onclick="closeModal('modal-teacher-login')" class="flex-1 py-2.5 rounded-xl font-bold border-2" style="border-color:var(--purple);color:var(--purple);">Đóng</button> <button onclick="attemptTeacherLogin()" class="flex-1 py-2.5 rounded-xl font-bold text-white" style="background:var(--purple);">Vào 🍎</button>
+    </div>
+   </div>
+  </div><!-- ======================== PAGE: TEACHER ======================== -->
+  <div id="page-teacher" class="page w-full relative z-10" style="min-height:100%;">
+   <div class="w-full max-w-2xl mx-auto px-3 py-4"><button onclick="showPage('page-garden')" class="mb-3 px-4 py-2 rounded-full font-bold text-sm shadow" style="background:white;color:var(--purple);border:2px solid var(--purple);"> ← Về vườn hoa </button>
+    <h2 class="text-2xl font-extrabold text-center mb-4" style="color:var(--purple);font-family:'Baloo 2',cursive;">🍎 Quản lý Giáo Viên 🍎</h2><!-- Teacher tabs -->
+    <div class="flex gap-2 mb-4 overflow-x-auto pb-1 flex-wrap"><button onclick="switchTeacherTab('import')" class="tab-btn teacher-tab px-3 py-2 rounded-full text-xs font-bold active" style="background:var(--purple);color:white;">📥 Nhập DS</button> <button onclick="switchTeacherTab('passwords')" class="tab-btn teacher-tab px-3 py-2 rounded-full text-xs font-bold" style="background:#f0f0f0;color:#888;">🔑 Mật khẩu</button> <button onclick="switchTeacherTab('chart')" class="tab-btn teacher-tab px-3 py-2 rounded-full text-xs font-bold" style="background:#f0f0f0;color:#888;">📊 Biểu đồ</button> <button onclick="switchTeacherTab('missing')" class="tab-btn teacher-tab px-3 py-2 rounded-full text-xs font-bold" style="background:#f0f0f0;color:#888;">❓ Chưa tick</button> <button onclick="switchTeacherTab('unlock')" class="tab-btn teacher-tab px-3 py-2 rounded-full text-xs font-bold" style="background:#f0f0f0;color:#888;">🔓 Mở khóa</button> <button onclick="switchTeacherTab('export')" class="tab-btn teacher-tab px-3 py-2 rounded-full text-xs font-bold" style="background:#f0f0f0;color:#888;">📤 Xuất Excel</button>
+    </div><!-- Teacher Tab: Import -->
+    <div id="teacher-tab-import" class="teacher-tab-content bg-white rounded-2xl p-4 shadow-lg mb-4">
+     <h3 class="font-bold mb-3" style="color:var(--purple);">📥 Nhập danh sách học sinh</h3><!-- File upload section -->
+     <div class="mb-4 p-3 rounded-xl" style="background:#F9F5FF;border:2px dashed var(--purple);">
+      <p class="text-xs font-bold mb-2" style="color:var(--purple);">📊 Tải file Excel/CSV:</p><input type="file" id="excel-input" accept=".xlsx,.xls,.csv" onchange="handleExcelFile(event)" class="w-full text-sm">
+      <p id="file-status" class="text-xs mt-2 text-gray-500"></p>
+     </div><!-- Or manual entry -->
+     <p class="text-xs text-gray-400 mb-2">Hoặc dán trực tiếp (mỗi dòng: STT | Tên | Giới tính):</p><textarea id="import-textarea" rows="8" class="w-full border-2 rounded-xl p-3 text-sm outline-none mb-3" style="border-color:var(--purple);" placeholder="1 | Nguyễn Văn A | Nam
+2 | Trần Thị B | Nữ
+3 | Lê Văn C | Nam"></textarea> <button onclick="importStudents()" class="w-full py-2.5 rounded-xl font-bold text-white" style="background:var(--purple);">💾 Lưu danh sách</button> <!-- Student list after import -->
+     <div id="student-list-container" style="display:none;margin-top:20px;">
+      <h4 class="font-bold mb-3" style="color:var(--purple);">📋 Danh sách học sinh hiện tại</h4>
+      <div id="student-list" class="space-y-2 max-h-96 overflow-y-auto"></div>
+     </div>
+    </div><!-- Teacher Tab: Passwords -->
+    <div id="teacher-tab-passwords" class="teacher-tab-content bg-white rounded-2xl p-4 shadow-lg mb-4" style="display:none">
+     <h3 class="font-bold mb-3" style="color:var(--purple);">🔑 Sửa mật khẩu học sinh</h3>
+     <div id="password-list" class="space-y-2 max-h-96 overflow-y-auto"></div>
+    </div><!-- Teacher Tab: Chart -->
+    <div id="teacher-tab-chart" class="teacher-tab-content bg-white rounded-2xl p-4 shadow-lg mb-4" style="display:none">
+     <h3 class="font-bold mb-3" style="color:var(--purple);">📊 Biểu đồ theo ngày</h3>
+     <div id="chart-container" class="space-y-4"></div>
+    </div><!-- Teacher Tab: Missing -->
+    <div id="teacher-tab-missing" class="teacher-tab-content bg-white rounded-2xl p-4 shadow-lg mb-4" style="display:none">
+     <h3 class="font-bold mb-3" style="color:var(--purple);">❓ Học sinh chưa đánh giá hôm nay</h3>
+     <div class="flex items-center gap-2 mb-3"><label class="text-sm font-bold" style="color:var(--purple);">Ngày:</label> <input type="date" id="missing-date" onchange="showMissing()">
+     </div>
+     <div id="missing-list" class="space-y-1"></div>
+    </div><!-- Teacher Tab: Unlock -->
+    <div id="teacher-tab-unlock" class="teacher-tab-content bg-white rounded-2xl p-4 shadow-lg mb-4" style="display:none">
+     <h3 class="font-bold mb-3" style="color:var(--purple);">🔓 Mở khóa ngày cho học sinh</h3>
+     <div class="flex flex-wrap gap-2 mb-3"><select id="unlock-student" class="border-2 rounded-xl px-3 py-2 text-sm outline-none flex-1" style="border-color:var(--purple);"></select> <input type="date" id="unlock-date" class="flex-1"> <button onclick="unlockDay()" class="px-4 py-2 rounded-xl font-bold text-white text-sm" style="background:var(--purple);">Mở khóa</button>
+     </div>
+     <p id="unlock-msg" class="text-sm text-center" style="display:none"></p>
+    </div><!-- Teacher Tab: Export -->
+    <div id="teacher-tab-export" class="teacher-tab-content bg-white rounded-2xl p-4 shadow-lg mb-4" style="display:none">
+     <h3 class="font-bold mb-3" style="color:var(--purple);">📤 Xuất báo cáo Excel</h3><button onclick="exportExcel()" class="w-full py-3 rounded-xl font-bold text-white text-lg" style="background:var(--purple);">📥 Tải xuống CSV</button>
+    </div>
+   </div>
+  </div><!-- ======================== FLOWER ANIMATION OVERLAY ======================== -->
+  <div id="flower-celebrate" class="fixed inset-0 z-[997] pointer-events-none flex items-center justify-center" style="display:none">
+   <div class="text-center">
+    <div class="text-8xl flower-bloom">
+     🌸
+    </div>
+    <p class="text-2xl font-extrabold mt-3 slide-up" style="color:var(--pink);font-family:'Baloo 2',cursive;">Tuyệt vời! +1 Hoa!</p>
+   </div>
+  </div>
+  <script>
+// ===================== CONFIG =====================
+const API_URL = "https://script.google.com/macros/s/AKfycbxkq7-MLdzOpesifEt4TB83X6gK60C7xk6EKvKEpD_vLJzXI6L4PL5lKXD76cSNqO8/exec";
+const TEACHER_PASS = "Chiyeu1nguoi@";
+
+const CRITERIA = [
+  "Tham gia thảo luận nhóm",
+  "Thực hiện bài tập trên lớp",
+  "Kiểm tra, sửa lỗi bài tập",
+  "Xem lại bài đã học",
+  "Xem bài ngày mai",
+  "Viết sổ tự học",
+  "Đọc sách / truyện",
+  "Chuẩn bị sách vở",
+  "Thực hiện đánh giá hoa",
+  "Làm nhiệm vụ học tập"
+];
+
+const CRITERIA_ICONS = ["💬","📝","✅","📖","📚","✍️","📕","🎒","🌸","🎯"];
+
+// ===================== STATE =====================
+let students = []; // {id, name, gender, password}
+let allRecords = []; // from Google Sheet
+let currentStudentId = null;
+
+// Default 35 students
+function initDefaultStudents() {
+  students = [];
+  for (let i = 1; i <= 35; i++) {
+    students.push({
+      id: i,
+      name: `Học sinh ${i}`,
+      gender: i % 2 === 0 ? "Nữ" : "Nam",
+      password: `5403${String(i).padStart(2,'0')}`
+    });
+  }
+}
+
+// ===================== HELPERS =====================
+function showLoading() { document.getElementById('loading-overlay').style.display = 'flex'; }
+function hideLoading() { document.getElementById('loading-overlay').style.display = 'none'; }
+
+function showToast(msg, type='success') {
+  const c = document.getElementById('toast-container');
+  c.style.display = 'block';
+  const colors = { success: 'var(--green)', error: '#FF6B6B', info: 'var(--blue)' };
+  c.innerHTML = `<div class="toast-in px-5 py-3 rounded-2xl text-white font-bold text-sm shadow-xl" style="background:${colors[type] || colors.info}">${msg}</div>`;
+  setTimeout(() => {
+    const el = c.firstChild;
+    if (el) el.className = el.className.replace('toast-in','toast-out');
+    setTimeout(() => { c.style.display = 'none'; c.innerHTML = ''; }, 400);
+  }, 2500);
+}
+
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+  if (id === 'page-garden') renderGarden();
+}
+
+function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+
+function getFlowerCount(studentId) {
+  return allRecords.filter(r => String(r.studentId) === String(studentId) && Number(r.flower) === 1).length;
+}
+
+function getTodayStr() {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+}
+
+function isWeekend(dateStr) {
+  const d = new Date(dateStr);
+  return d.getDay() === 0 || d.getDay() === 6;
+}
+
+// ===================== DATA: LOAD =====================
+async function loadData() {
+  showLoading();
+  try {
+    const res = await fetch(API_URL);
+    const data = await res.json();
+    if (Array.isArray(data)) {
+      allRecords = data;
+    } else if (data && data.data && Array.isArray(data.data)) {
+      allRecords = data.data;
+    } else if (data && data.records && Array.isArray(data.records)) {
+      allRecords = data.records;
+    } else {
+      allRecords = [];
+    }
+    // Try to load student list from sheet
+    if (data && data.students && Array.isArray(data.students) && data.students.length > 0) {
+      students = data.students.map(s => ({
+        id: s.id || s.studentId || s.stt,
+        name: s.name || s.ten || `Học sinh ${s.id || s.studentId || s.stt}`,
+        gender: s.gender || s.gioiTinh || 'Nam',
+        password: s.password || `5403${String(s.id || s.studentId || s.stt).padStart(2,'0')}`
+      }));
+    }
+  } catch (e) {
+    console.error('Load error:', e);
+    showToast('Không thể kết nối. Dùng dữ liệu mẫu.', 'error');
+  }
+  hideLoading();
+  renderGarden();
+}
+
+// ===================== DATA: SAVE =====================
+async function saveData(data) {
+  try {
+    const res = await fetch(API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8"
+      },
+      body: JSON.stringify({
+        action: "save",
+        ...data
+      })
+    });
+
+    const result = await res.json();
+    console.log(result);
+
+    if (result.error) {
+      alert(result.error);
+      return;
+    }
+
+    alert("Lưu thành công 🌸");
+
+  } catch (err) {
+    console.error(err);
+    alert("Lỗi kết nối!");
+  }
+}
+// ===================== RENDER GARDEN =====================
+function renderGarden() {
+  const grid = document.getElementById('student-grid');
+  grid.innerHTML = '';
+
+  // Sort students for display
+  const sorted = [...students].sort((a,b) => a.id - b.id);
+
+  sorted.forEach((s, idx) => {
+    const flowers = getFlowerCount(s.id);
+    const isBoy = s.gender === 'Nam';
+    const card = document.createElement('div');
+    card.className = 'student-card text-center';
+    card.style.animationDelay = `${idx * 0.03}s`;
+    card.onclick = () => openStudentLogin(s.id);
+
+    card.innerHTML = `
+      <div class="chibi-container">
+        <div class="chibi-body ${isBoy ? 'chibi-boy' : 'chibi-girl'} bounce-anim" style="animation-delay:${idx * 0.1}s">
+          ${isBoy ? '👦' : '👧'}
+        </div>
+        <div class="flower-badge">${flowers}</div>
+      </div>
+      <p class="text-xs font-bold mt-1 truncate" style="color:#555;max-width:80px;margin:0 auto;">${s.name.split(' ').pop()}</p>
+    `;
+    grid.appendChild(card);
+  });
+
+  renderTop3();
+  renderTop10();
+}
+
+function renderTop3() {
+  const section = document.getElementById('top3-section');
+  const container = document.getElementById('top3-cards');
+  const ranked = students.map(s => ({ ...s, flowers: getFlowerCount(s.id) }))
+    .sort((a,b) => b.flowers - a.flowers)
+    .slice(0, 3);
+
+  if (ranked.length === 0 || ranked[0].flowers === 0) {
+    section.style.display = 'none';
+    return;
+  }
+
+  section.style.display = 'block';
+  container.innerHTML = '';
+  const badges = ['👑','🐝','🌼'];
+  const sizes = ['scale-110', '', ''];
+
+  ranked.forEach((s, i) => {
+    if (s.flowers === 0) return;
+    const isBoy = s.gender === 'Nam';
+    const div = document.createElement('div');
+    div.className = `text-center ${sizes[i]} transition-transform`;
+    div.innerHTML = `
+      <div class="relative inline-block">
+        <div class="top-badge ${i === 0 ? 'crown-glow' : ''}">${badges[i]}</div>
+        <div class="chibi-body ${isBoy ? 'chibi-boy' : 'chibi-girl'} bounce-anim" style="width:60px;height:60px;font-size:30px;">
+          ${isBoy ? '👦' : '👧'}
+        </div>
+      </div>
+      <p class="text-xs font-bold mt-1">${s.name.split(' ').pop()}</p>
+      <p class="text-xs font-bold" style="color:var(--pink);">🌸 ${s.flowers}</p>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function renderTop10() {
+  const section = document.getElementById('top10-section');
+  const list = document.getElementById('top10-list');
+  const ranked = students.map(s => ({ ...s, flowers: getFlowerCount(s.id) }))
+    .filter(s => s.flowers > 0)
+    .sort((a,b) => b.flowers - a.flowers)
+    .slice(0, 10);
+
+  if (ranked.length === 0) {
+    section.style.display = 'none';
+    return;
+  }
+
+  section.style.display = 'block';
+  list.innerHTML = '';
+  const medals = ['🥇','🥈','🥉'];
+
+  ranked.forEach((s, i) => {
+    const medal = i < 3 ? medals[i] : `<span class="text-gray-400 font-bold">${i+1}</span>`;
+    const row = document.createElement('div');
+    row.className = 'flex items-center gap-3 py-2 px-3 rounded-xl mb-1';
+    row.style.background = i < 3 ? '#FFF8E1' : (i % 2 === 0 ? '#FAFAFA' : 'white');
+    row.innerHTML = `
+      <span class="text-xl w-8 text-center">${medal}</span>
+      <span class="text-lg">${s.gender === 'Nam' ? '👦' : '👧'}</span>
+      <span class="flex-1 font-bold text-sm" style="color:#555;">${s.name}</span>
+      <span class="font-bold text-sm" style="color:var(--pink);">🌸 ${s.flowers}</span>
+    `;
+    list.appendChild(row);
+  });
+}
+
+// ===================== STUDENT LOGIN =====================
+function openStudentLogin(id) {
+  const s = students.find(st => st.id == id);
+  if (!s) return;
+  currentStudentId = id;
+  document.getElementById('login-avatar').textContent = s.gender === 'Nam' ? '👦' : '👧';
+  document.getElementById('login-name').textContent = s.name;
+  document.getElementById('login-password').value = '';
+  document.getElementById('login-error').style.display = 'none';
+  document.getElementById('modal-login').style.display = 'flex';
+  setTimeout(() => document.getElementById('login-password').focus(), 100);
+}
+
+function attemptLogin() {
+  const s = students.find(st => st.id == currentStudentId);
+  const pw = document.getElementById('login-password').value;
+  if (pw === s.password) {
+    closeModal('modal-login');
+    openStudentPage(s);
+  } else {
+    document.getElementById('login-error').style.display = 'block';
+    document.getElementById('login-password').value = '';
+  }
+}
+
+// ===================== STUDENT PAGE =====================
+function openStudentPage(student) {
+  currentStudentId = student.id;
+  const flowers = getFlowerCount(student.id);
+  const isBoy = student.gender === 'Nam';
+
+  document.getElementById('profile-avatar').className = `chibi-body ${isBoy ? 'chibi-boy' : 'chibi-girl'} bounce-anim`;
+  document.getElementById('profile-avatar').textContent = isBoy ? '👦' : '👧';
+  document.getElementById('profile-badge').textContent = flowers;
+  document.getElementById('profile-name').textContent = student.name;
+  document.getElementById('profile-flowers').textContent = `🌸 Tổng hoa: ${flowers}`;
+
+  // Set today date
+  document.getElementById('checkin-date').value = getTodayStr();
+
+  renderCriteria();
+  switchStudentTab('checkin');
+  showPage('page-student');
+  onDateChange();
+}
+
+function switchStudentTab(tab) {
+  document.querySelectorAll('.tab-content').forEach(t => t.style.display = 'none');
+  document.querySelectorAll('.tab-btn:not(.teacher-tab)').forEach(b => {
+    b.classList.remove('active');
+    b.style.background = '#f0f0f0';
+    b.style.color = '#888';
+  });
+
+  document.getElementById('tab-' + tab).style.display = 'block';
+  const btns = document.querySelectorAll('.tab-btn:not(.teacher-tab)');
+  const tabNames = ['checkin','history','cert'];
+  const idx = tabNames.indexOf(tab);
+  if (idx >= 0 && btns[idx]) {
+    btns[idx].classList.add('active');
+    btns[idx].style.background = 'var(--pink)';
+    btns[idx].style.color = 'white';
+  }
+
+  if (tab === 'history') renderHistory();
+  if (tab === 'cert') renderCertificate();
+}
+
+function renderCriteria() {
+  const list = document.getElementById('criteria-list');
+  list.innerHTML = '';
+  CRITERIA.forEach((c, i) => {
+    const row = document.createElement('label');
+    row.className = 'flex items-center gap-3 p-2.5 rounded-xl cursor-pointer transition-all';
+    row.style.background = '#FFF5F8';
+    row.innerHTML = `
+      <input type="checkbox" class="criteria-check" data-idx="${i}" onchange="updateCriteriaCount()">
+      <span class="text-lg">${CRITERIA_ICONS[i]}</span>
+      <span class="text-sm font-medium flex-1" style="color:#555;">${c}</span>
+    `;
+    list.appendChild(row);
+  });
+  updateCriteriaCount();
+}
+
+function updateCriteriaCount() {
+  const checks = document.querySelectorAll('.criteria-check:checked');
+  document.getElementById('criteria-count').textContent = checks.length;
+  const result = document.getElementById('flower-result');
+  if (checks.length >= 8) {
+    result.style.display = 'block';
+    result.textContent = '🌸 Đạt 1 hoa! Giỏi lắm!';
+    result.style.color = 'var(--pink)';
+  } else if (checks.length > 0) {
+    result.style.display = 'block';
+    result.textContent = `Cần thêm ${8 - checks.length} tiêu chí nữa để đạt hoa 🌱`;
+    result.style.color = 'var(--green)';
+  } else {
+    result.style.display = 'none';
+  }
+}
+
+function onDateChange() {
+  const dateStr = document.getElementById('checkin-date').value;
+  const warning = document.getElementById('date-warning');
+  const lockedMsg = document.getElementById('date-locked-msg');
+  const btn = document.getElementById('btn-save-day');
+
+  warning.style.display = 'none';
+  lockedMsg.style.display = 'none';
+  btn.disabled = false;
+  btn.style.opacity = '1';
+
+  // Check weekend
+  if (dateStr && isWeekend(dateStr)) {
+    warning.textContent = '⚠️ Không thể đánh giá vào thứ 7 và Chủ nhật!';
+    warning.style.display = 'block';
+    btn.disabled = true;
+    btn.style.opacity = '0.5';
+    return;
+  }
+
+  // Check future
+  if (dateStr > getTodayStr()) {
+    warning.textContent = '⚠️ Không thể đánh giá ngày trong tương lai!';
+    warning.style.display = 'block';
+    btn.disabled = true;
+    btn.style.opacity = '0.5';
+    return;
+  }
+
+  // Check locked
+  const existing = allRecords.find(r => String(r.studentId) === String(currentStudentId) && r.date === dateStr);
+  if (existing && existing.locked) {
+    lockedMsg.style.display = 'block';
+    btn.disabled = true;
+    btn.style.opacity = '0.5';
+
+    // Restore checkbox state
+    const checks = document.querySelectorAll('.criteria-check');
+    checks.forEach(ch => {
+      ch.checked = false;
+      ch.disabled = true;
+    });
+    // If criteria data stored
+    if (existing.criteriaDetail) {
+      try {
+        const detail = JSON.parse(existing.criteriaDetail);
+        detail.forEach(idx => {
+          if (checks[idx]) checks[idx].checked = true;
+        });
+      } catch(e) {}
+    }
+    updateCriteriaCount();
+    return;
+  }
+
+  // Enable checkboxes
+  document.querySelectorAll('.criteria-check').forEach(ch => {
+    ch.disabled = false;
+    ch.checked = false;
+  });
+  updateCriteriaCount();
+}
+
+// ===================== SAVE DAY =====================
+async function saveDayData() {
+  const dateStr = document.getElementById('checkin-date').value;
+  if (!dateStr) { showToast('Vui lòng chọn ngày! 📅', 'info'); return; }
+  if (isWeekend(dateStr)) { showToast('Không thể lưu ngày cuối tuần! 🚫', 'error'); return; }
+
+  const student = students.find(s => s.id == currentStudentId);
+  if (!student) return;
+
+  const checks = document.querySelectorAll('.criteria-check:checked');
+  const criteriaCount = checks.length;
+  const checkedIndexes = Array.from(checks).map(c => parseInt(c.dataset.idx));
+  const flower = criteriaCount >= 8 ? 1 : 0;
+
+  const payload = {
+    action: "save",
+    date: dateStr,
+    studentId: student.id,
+    name: student.name,
+    gender: student.gender,
+    criteria: criteriaCount,
+    criteriaDetail: JSON.stringify(checkedIndexes),
+    flower: flower,
+    locked: true
+  };
+
+  const btn = document.getElementById('btn-save-day');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="inline-block animate-spin">⏳</span> Đang lưu...';
+  btn.style.opacity = '0.6';
+
+  const result = await saveData(payload);
+
+  btn.innerHTML = '💾 Lưu ngày';
+
+  if (result) {
+    // Add to local records
+    allRecords.push(payload);
+    showToast('Đã lưu thành công! 🎉', 'success');
+
+    if (flower === 1) {
+      celebrateFlower();
+    }
+
+    // Update profile
+    const flowers = getFlowerCount(student.id);
+    document.getElementById('profile-badge').textContent = flowers;
+    document.getElementById('profile-flowers').textContent = `🌸 Tổng hoa: ${flowers}`;
+
+    // Lock UI
+    onDateChange();
+  } else {
+    btn.disabled = false;
+    btn.style.opacity = '1';
+  }
+}
+
+function celebrateFlower() {
+  const el = document.getElementById('flower-celebrate');
+  el.style.display = 'flex';
+  // Simple sound attempt (may not work in all environments)
+  try {
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const notes = [523.25, 659.25, 783.99, 1046.50];
+    notes.forEach((freq, i) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.frequency.value = freq;
+      osc.type = 'sine';
+      gain.gain.setValueAtTime(0.15, audioCtx.currentTime + i * 0.15);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + i * 0.15 + 0.4);
+      osc.start(audioCtx.currentTime + i * 0.15);
+      osc.stop(audioCtx.currentTime + i * 0.15 + 0.4);
+    });
+  } catch(e) {}
+
+  setTimeout(() => { el.style.display = 'none'; }, 2500);
+}
+
+// ===================== HISTORY =====================
+function renderHistory() {
+  const list = document.getElementById('history-list');
+  const empty = document.getElementById('history-empty');
+  const records = allRecords
+    .filter(r => String(r.studentId) === String(currentStudentId))
+    .sort((a,b) => b.date > a.date ? 1 : -1);
+
+  list.innerHTML = '';
+  if (records.length === 0) {
+    empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+
+  records.forEach(r => {
+    const row = document.createElement('div');
+    row.className = 'flex items-center gap-3 p-3 rounded-xl';
+    row.style.background = Number(r.flower) === 1 ? '#FFF0F5' : '#F5F5F5';
+    const d = new Date(r.date);
+    const dayNames = ['CN','T2','T3','T4','T5','T6','T7'];
+    row.innerHTML = `
+      <span class="text-2xl">${Number(r.flower) === 1 ? '🌸' : '🌱'}</span>
+      <div class="flex-1">
+        <p class="text-sm font-bold" style="color:#555;">${dayNames[d.getDay()]} - ${r.date}</p>
+        <p class="text-xs text-gray-400">${r.criteria}/10 tiêu chí ${r.locked ? '🔒' : ''}</p>
+      </div>
+      <span class="text-sm font-bold" style="color:${Number(r.flower) === 1 ? 'var(--pink)' : '#aaa'};">${Number(r.flower) === 1 ? '+1 🌸' : '0'}</span>
+    `;
+    list.appendChild(row);
+  });
+}
+
+// ===================== CERTIFICATE =====================
+function renderCertificate() {
+  const container = document.getElementById('cert-container');
+  const student = students.find(s => s.id == currentStudentId);
+  if (!student) return;
+  const flowers = getFlowerCount(student.id);
+  const now = new Date();
+  const monthNames = ['Tháng 1','Tháng 2','Tháng 3','Tháng 4','Tháng 5','Tháng 6','Tháng 7','Tháng 8','Tháng 9','Tháng 10','Tháng 11','Tháng 12'];
+
+  container.innerHTML = `
+    <div class="certificate p-6 text-center mb-4" id="cert-card">
+      <div class="text-4xl mb-2 sparkle">🏆</div>
+      <h3 class="text-xl font-extrabold mb-1" style="color:var(--yellow);font-family:'Baloo 2',cursive;">GIẤY CHỨNG NHẬN</h3>
+      <p class="text-xs text-gray-400 mb-3">${monthNames[now.getMonth()]} năm ${now.getFullYear()}</p>
+      <div class="w-16 h-0.5 mx-auto mb-3" style="background:var(--yellow);"></div>
+      <p class="text-sm text-gray-500 mb-1">Chúc mừng bạn</p>
+      <h2 class="text-2xl font-extrabold mb-2" style="color:var(--pink);font-family:'Baloo 2',cursive;">${student.name}</h2>
+      <p class="text-sm text-gray-500 mb-3">Đã đạt được</p>
+      <div class="text-5xl mb-2">${flowers > 0 ? '🌸'.repeat(Math.min(flowers, 10)) : '🌱'}</div>
+      <p class="text-2xl font-extrabold mb-3" style="color:var(--pink);">${flowers} HOA</p>
+      <p class="text-xs text-gray-400">Vườn Hoa Chăm Chỉ 🌸</p>
+    </div>
+    <button onclick="downloadCert()" class="w-full py-3 rounded-xl font-bold text-white" style="background: linear-gradient(135deg, var(--yellow), var(--orange));">
+      📥 Tải ảnh chứng nhận
+    </button>
+  `;
+}
+
+function downloadCert() {
+  showToast('Chức năng tải ảnh cần thêm thư viện html2canvas. Bạn có thể chụp màn hình! 📸', 'info');
+}
+
+// ===================== TEACHER =====================
+function showTeacherLogin() {
+  document.getElementById('teacher-password').value = '';
+  document.getElementById('teacher-login-error').style.display = 'none';
+  document.getElementById('modal-teacher-login').style.display = 'flex';
+  setTimeout(() => document.getElementById('teacher-password').focus(), 100);
+}
+
+function attemptTeacherLogin() {
+  const pw = document.getElementById('teacher-password').value;
+  if (pw === TEACHER_PASS) {
+    closeModal('modal-teacher-login');
+    showPage('page-teacher');
+    renderTeacherData();
+  } else {
+    document.getElementById('teacher-login-error').style.display = 'block';
+    document.getElementById('teacher-password').value = '';
+  }
+}
+
+function switchTeacherTab(tab) {
+  document.querySelectorAll('.teacher-tab-content').forEach(t => t.style.display = 'none');
+  document.querySelectorAll('.teacher-tab').forEach(b => {
+    b.classList.remove('active');
+    b.style.background = '#f0f0f0';
+    b.style.color = '#888';
+  });
+  document.getElementById('teacher-tab-' + tab).style.display = 'block';
+  const tabs = ['import','passwords','chart','missing','unlock','export'];
+  const btns = document.querySelectorAll('.teacher-tab');
+  const idx = tabs.indexOf(tab);
+  if (idx >= 0 && btns[idx]) {
+    btns[idx].classList.add('active');
+    btns[idx].style.background = 'var(--purple)';
+    btns[idx].style.color = 'white';
+  }
+  if (tab === 'passwords') renderPasswordList();
+  if (tab === 'chart') renderChart();
+  if (tab === 'missing') { document.getElementById('missing-date').value = getTodayStr(); showMissing(); }
+  if (tab === 'unlock') renderUnlockDropdown();
+}
+
+function renderTeacherData() {
+  switchTeacherTab('import');
+  renderStudentListInTeacher();
+}
+
+// Handle Excel/CSV file upload
+function handleExcelFile(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  
+  const status = document.getElementById('file-status');
+  status.textContent = '📖 Đang đọc file...';
+  
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    try {
+      const csv = e.target.result;
+      const lines = csv.split('\n').filter(l => l.trim());
+      
+      let startRow = 0;
+      // Skip header row if exists
+      if (lines.length > 0) {
+        const firstLine = lines[0].toLowerCase();
+        if (firstLine.includes('stt') || firstLine.includes('tên') || firstLine.includes('giới')) {
+          startRow = 1;
+        }
+      }
+      
+      const parsed = lines.slice(startRow).map(line => {
+        // Handle both comma and pipe delimiters
+        const delim = line.includes('|') ? '|' : ',';
+        const parts = line.split(delim).map(p => p.trim().replace(/"/g, ''));
+        if (parts.length >= 3) {
+          return {
+            id: parseInt(parts[0]) || 0,
+            name: parts[1] || '',
+            gender: parts[2].toLowerCase().includes('nữ') || parts[2].toLowerCase().includes('nu') ? 'Nữ' : 'Nam'
+          };
+        }
+        return null;
+      }).filter(Boolean);
+      
+      if (parsed.length === 0) {
+        status.textContent = '❌ File không có dữ liệu hợp lệ';
+        return;
+      }
+      
+      // Fill textarea
+      document.getElementById('import-textarea').value = parsed
+        .map(p => `${p.id} | ${p.name} | ${p.gender}`)
+        .join('\n');
+      
+      status.textContent = `✅ Đã đọc ${parsed.length} học sinh - Bấm "Lưu danh sách"`;
+      
+    } catch (err) {
+      status.textContent = '❌ Lỗi đọc file: ' + err.message;
+    }
+  };
+  
+  reader.readAsText(file);
+}
+
+// Import students
+async function importStudents() {
+  const text = document.getElementById('import-textarea').value.trim();
+  if (!text) { showToast('Vui lòng nhập danh sách! 📝', 'info'); return; }
+
+  const lines = text.split('\n').filter(l => l.trim());
+  const newStudents = lines.map(line => {
+    const parts = line.split('|').map(p => p.trim());
+    if (parts.length >= 3) {
+      return {
+        id: parseInt(parts[0]),
+        name: parts[1],
+        gender: parts[2].toLowerCase().includes('nữ') || parts[2].toLowerCase().includes('nu') ? 'Nữ' : 'Nam',
+        password: `5403${String(parseInt(parts[0])).padStart(2,'0')}`
+      };
+    }
+    return null;
+  }).filter(Boolean);
+
+  if (newStudents.length === 0) {
+    showToast('Dữ liệu không hợp lệ! Kiểm tra lại định dạng.', 'error');
+    return;
+  }
+
+  // Save to sheet
+  const btn = event.target;
+  btn.disabled = true;
+  btn.innerHTML = '<span class="inline-block animate-spin">⏳</span> Đang lưu...';
+
+  try {
+    const result = await saveData({
+      action: "importStudents",
+      students: newStudents
+    });
+
+    if (result && (result.success || result.data)) {
+      students = newStudents;
+      showToast(`✅ Đã nhập ${newStudents.length} học sinh! 🎉`, 'success');
+      document.getElementById('excel-input').value = '';
+      document.getElementById('file-status').textContent = '';
+      document.getElementById('import-textarea').value = '';
+      renderGarden();
+      renderStudentListInTeacher();
+    } else {
+      showToast('❌ Lỗi lưu dữ liệu! Kiểm tra kết nối Google Sheet.', 'error');
+      console.error('Save error:', result);
+    }
+  } catch (e) {
+    showToast(`❌ Lỗi: ${e.message}`, 'error');
+    console.error('Import error:', e);
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = '💾 Lưu danh sách';
+  }
+}
+
+// Render student list in teacher tab
+function renderStudentListInTeacher() {
+  const container = document.getElementById('student-list-container');
+  const list = document.getElementById('student-list');
+
+  if (students.length === 0) {
+    container.style.display = 'none';
+    return;
+  }
+
+  container.style.display = 'block';
+  list.innerHTML = '';
+
+  students.forEach((s, idx) => {
+    const row = document.createElement('div');
+    row.className = 'flex items-center justify-between p-3 rounded-lg';
+    row.style.background = idx % 2 === 0 ? '#F9F5FF' : '#FFFFFF';
+    row.innerHTML = `
+      <div class="flex-1">
+        <p class="text-sm font-bold" style="color:#555;">
+          <span style="color:var(--purple);">${s.id}.</span> ${s.name} ${s.gender === 'Nữ' ? '👧' : '👦'}
+        </p>
+        <p class="text-xs text-gray-400">Mật khẩu: ${s.password}</p>
+      </div>
+      <div class="flex gap-1">
+        <button onclick="editStudent(${s.id})" class="px-2 py-1 rounded-lg text-xs font-bold text-white bg-blue-400 hover:bg-blue-500 transition" title="Chỉnh sửa">
+          ✏️
+        </button>
+        <button onclick="deleteStudent(${s.id})" class="px-2 py-1 rounded-lg text-xs font-bold text-white bg-red-400 hover:bg-red-500 transition" title="Xóa">
+          🗑️
+        </button>
+      </div>
+    `;
+    list.appendChild(row);
+  });
+}
+
+function editStudent(id) {
+  const s = students.find(st => st.id === id);
+  if (!s) return;
+
+  const newName = prompt(`Chỉnh sửa tên học sinh:\n\nTên hiện tại: ${s.name}`, s.name);
+  if (newName && newName.trim()) {
+    s.name = newName.trim();
+    renderStudentListInTeacher();
+    renderGarden();
+    showToast('✅ Đã cập nhật tên!', 'success');
+  }
+}
+
+function deleteStudent(id) {
+  const s = students.find(st => st.id === id);
+  if (!s) return;
+
+  // Use inline confirmation instead of browser dialog
+  showDeleteConfirmation(id, s.name);
+}
+
+function showDeleteConfirmation(id, name) {
+  const overlay = document.createElement('div');
+  overlay.className = 'fixed inset-0 z-[998] flex items-center justify-center modal-overlay';
+  overlay.innerHTML = `
+    <div class="bg-white rounded-3xl p-6 w-80 max-w-[90%] shadow-2xl text-center">
+      <div class="text-4xl mb-2">⚠️</div>
+      <p class="text-sm text-gray-600 mb-4">Bạn có chắc muốn xóa <strong>${name}</strong>?</p>
+      <p class="text-xs text-gray-400 mb-4">Hành động này không thể hoàn tác!</p>
+      <div class="flex gap-2">
+        <button onclick="this.parentElement.parentElement.parentElement.remove()" class="flex-1 py-2 rounded-lg font-bold border-2" style="border-color:var(--purple);color:var(--purple);">
+          Huỷ
+        </button>
+        <button onclick="confirmDelete(${id}); this.parentElement.parentElement.parentElement.remove();" class="flex-1 py-2 rounded-lg font-bold text-white bg-red-400 hover:bg-red-500">
+          Xóa
+        </button>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(overlay);
+}
+
+function confirmDelete(id) {
+  students = students.filter(s => s.id !== id);
+  renderStudentListInTeacher();
+  renderGarden();
+  showToast('✅ Đã xóa học sinh!', 'success');
+}
+
+// Password list
+function renderPasswordList() {
+  const list = document.getElementById('password-list');
+  list.innerHTML = '';
+  students.forEach(s => {
+    const row = document.createElement('div');
+    row.className = 'flex items-center gap-2 p-2 rounded-xl';
+    row.style.background = '#F9F5FF';
+    row.innerHTML = `
+      <span class="text-sm font-bold w-8 text-center" style="color:var(--purple);">${s.id}</span>
+      <span class="text-sm flex-1 font-medium">${s.name}</span>
+      <input type="text" value="${s.password}" class="w-28 px-2 py-1 rounded-lg border text-sm text-center font-mono" style="border-color:var(--purple);"
+        onchange="updatePassword(${s.id}, this.value)">
+    `;
+    list.appendChild(row);
+  });
+}
+
+function updatePassword(id, newPw) {
+  const s = students.find(st => st.id == id);
+  if (s) {
+    s.password = newPw;
+    showToast(`Đã đổi mật khẩu cho ${s.name}`, 'success');
+  }
+}
+
+// Chart (simple bar chart using CSS)
+function renderChart() {
+  const container = document.getElementById('chart-container');
+  // Group records by date
+  const byDate = {};
+  allRecords.forEach(r => {
+    if (!byDate[r.date]) byDate[r.date] = { count: 0, flowers: 0 };
+    byDate[r.date].count++;
+    byDate[r.date].flowers += Number(r.flower) || 0;
+  });
+
+  const dates = Object.keys(byDate).sort().slice(-14); // Last 14 days
+
+  if (dates.length === 0) {
+    container.innerHTML = '<p class="text-center text-gray-400 text-sm py-4">Chưa có dữ liệu</p>';
+    return;
+  }
+
+  const maxCount = Math.max(...dates.map(d => byDate[d].count), 1);
+  const maxFlowers = Math.max(...dates.map(d => byDate[d].flowers), 1);
+
+  let html = `<p class="text-sm font-bold mb-2" style="color:var(--blue);">📊 Số HS đánh giá theo ngày</p>`;
+  html += `<div class="space-y-1 mb-4">`;
+  dates.forEach(d => {
+    const pct = (byDate[d].count / maxCount * 100).toFixed(0);
+    const shortDate = d.slice(5);
+    html += `<div class="flex items-center gap-2">
+      <span class="text-xs w-12 text-gray-500">${shortDate}</span>
+      <div class="flex-1 h-5 rounded-full overflow-hidden" style="background:#E8F4FD;">
+        <div class="h-full rounded-full flex items-center justify-end pr-2" style="width:${Math.max(pct, 8)}%;background:var(--blue);transition:width 0.5s;">
+          <span class="text-xs text-white font-bold">${byDate[d].count}</span>
+        </div>
+      </div>
+    </div>`;
+  });
+  html += `</div>`;
+
+  html += `<p class="text-sm font-bold mb-2" style="color:var(--pink);">🌸 Số hoa theo ngày</p>`;
+  html += `<div class="space-y-1">`;
+  dates.forEach(d => {
+    const pct = (byDate[d].flowers / maxFlowers * 100).toFixed(0);
+    const shortDate = d.slice(5);
+    html += `<div class="flex items-center gap-2">
+      <span class="text-xs w-12 text-gray-500">${shortDate}</span>
+      <div class="flex-1 h-5 rounded-full overflow-hidden" style="background:#FFF0F5;">
+        <div class="h-full rounded-full flex items-center justify-end pr-2" style="width:${Math.max(pct, 8)}%;background:var(--pink);transition:width 0.5s;">
+          <span class="text-xs text-white font-bold">${byDate[d].flowers}</span>
+        </div>
+      </div>
+    </div>`;
+  });
+  html += `</div>`;
+
+  container.innerHTML = html;
+}
+
+// Missing students
+function showMissing() {
+  const dateStr = document.getElementById('missing-date').value;
+  const list = document.getElementById('missing-list');
+  if (!dateStr) { list.innerHTML = ''; return; }
+
+  const doneIds = allRecords.filter(r => r.date === dateStr).map(r => String(r.studentId));
+  const missing = students.filter(s => !doneIds.includes(String(s.id)));
+
+  if (missing.length === 0) {
+    list.innerHTML = '<p class="text-center text-sm py-3" style="color:var(--green);">✅ Tất cả đã đánh giá!</p>';
+  } else {
+    list.innerHTML = missing.map(s =>
+      `<div class="flex items-center gap-2 p-2 rounded-lg" style="background:#FFF5F8;">
+        <span>${s.gender === 'Nam' ? '👦' : '👧'}</span>
+        <span class="text-sm font-medium">${s.id}. ${s.name}</span>
+      </div>`
+    ).join('');
+  }
+}
+
+// Unlock
+function renderUnlockDropdown() {
+  const sel = document.getElementById('unlock-student');
+  sel.innerHTML = students.map(s => `<option value="${s.id}">${s.id}. ${s.name}</option>`).join('');
+  document.getElementById('unlock-date').value = getTodayStr();
+}
+
+async function unlockDay() {
+  const sid = document.getElementById('unlock-student').value;
+  const dateStr = document.getElementById('unlock-date').value;
+  const msg = document.getElementById('unlock-msg');
+
+  if (!sid || !dateStr) { showToast('Chọn học sinh và ngày!', 'info'); return; }
+
+  // Remove locked flag locally
+  const idx = allRecords.findIndex(r => String(r.studentId) === String(sid) && r.date === dateStr);
+  if (idx >= 0) {
+    allRecords[idx].locked = false;
+
+    // Save unlock to sheet
+    await saveData({
+      action: "unlock",
+      studentId: parseInt(sid),
+      date: dateStr
+    });
+
+    msg.textContent = '✅ Đã mở khóa thành công!';
+    msg.style.color = 'var(--green)';
+    msg.style.display = 'block';
+    showToast('Đã mở khóa! 🔓', 'success');
+  } else {
+    msg.textContent = '⚠️ Không tìm thấy bản ghi cho ngày này.';
+    msg.style.color = 'var(--orange)';
+    msg.style.display = 'block';
+  }
+}
+
+// Export Excel (CSV)
+function exportExcel() {
+  if (allRecords.length === 0) {
+    showToast('Chưa có dữ liệu để xuất! 📭', 'info');
+    return;
+  }
+
+  let csv = '\uFEFF'; // BOM for UTF-8
+  csv += 'Ngày,STT,Tên,Giới tính,Số tiêu chí,Hoa,Trạng thái\n';
+
+  const sorted = [...allRecords].sort((a,b) => {
+    if (a.date !== b.date) return a.date > b.date ? 1 : -1;
+    return a.studentId - b.studentId;
+  });
+
+  sorted.forEach(r => {
+    csv += `${r.date},${r.studentId},"${r.name}",${r.gender},${r.criteria},${r.flower},${r.locked ? 'Đã khóa' : 'Mở'}\n`;
+  });
+
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `vuon-hoa-${getTodayStr()}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('Đã tải xuống! 📥', 'success');
+}
+
+// ===================== MUSIC =====================
+let musicPlaying = false;
+let audioCtx = null;
+
+function toggleMusic() {
+  const btn = document.getElementById('btn-music');
+  if (musicPlaying) {
+    if (audioCtx) audioCtx.close();
+    audioCtx = null;
+    musicPlaying = false;
+    btn.textContent = '🔇 Nhạc tắt';
+  } else {
+    playBgMusic();
+    musicPlaying = true;
+    btn.textContent = '🔊 Nhạc nền';
+  }
+}
+
+function playBgMusic() {
+  try {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const melody = [262,294,330,349,392,349,330,294,262,294,330,392,349,330,294,262];
+    let t = audioCtx.currentTime;
+    melody.forEach((freq) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.frequency.value = freq;
+      osc.type = 'triangle';
+      gain.gain.setValueAtTime(0.08, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.45);
+      osc.start(t);
+      osc.stop(t + 0.45);
+      t += 0.5;
+    });
+    // Loop
+    setTimeout(() => { if (musicPlaying) playBgMusic(); }, melody.length * 500 + 500);
+  } catch(e) {}
+}
+
+// ===================== ELEMENT SDK =====================
+const defaultConfig = {
+  main_title: '🌸 VƯỜN HOA CHĂM CHỈ 🌸',
+  background_color: '#FFF8F0',
+  surface_color: '#FFFFFF',
+  text_color: '#555555',
+  primary_color: '#FF8FAB',
+  accent_color: '#7EC8A0',
+  font_family: 'Quicksand',
+  font_size: 14
+};
+
+function applyConfig(config) {
+  const bg = config.background_color || defaultConfig.background_color;
+  const surface = config.surface_color || defaultConfig.surface_color;
+  const text = config.text_color || defaultConfig.text_color;
+  const primary = config.primary_color || defaultConfig.primary_color;
+  const accent = config.accent_color || defaultConfig.accent_color;
+  const font = config.font_family || defaultConfig.font_family;
+  const size = config.font_size || defaultConfig.font_size;
+
+  document.body.style.background = bg;
+  document.body.style.fontFamily = `${font}, Quicksand, sans-serif`;
+  document.body.style.fontSize = `${size}px`;
+  document.body.style.color = text;
+
+  const title = document.getElementById('main-title');
+  if (title) {
+    title.textContent = config.main_title || defaultConfig.main_title;
+    title.style.color = primary;
+    title.style.fontFamily = `Baloo 2, ${font}, cursive`;
+    title.style.fontSize = `${size * 2.2}px`;
+  }
+
+  // Update CSS variable references
+  document.documentElement.style.setProperty('--bg', bg);
+  document.documentElement.style.setProperty('--pink', primary);
+  document.documentElement.style.setProperty('--green', accent);
+}
+
+if (window.elementSdk) {
+  window.elementSdk.init({
+    defaultConfig,
+    onConfigChange: async (config) => { applyConfig(config); },
+    mapToCapabilities: (config) => ({
+      recolorables: [
+        { get: () => config.background_color || defaultConfig.background_color, set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
+        { get: () => config.surface_color || defaultConfig.surface_color, set: (v) => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+        { get: () => config.text_color || defaultConfig.text_color, set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+        { get: () => config.primary_color || defaultConfig.primary_color, set: (v) => { config.primary_color = v; window.elementSdk.setConfig({ primary_color: v }); } },
+        { get: () => config.accent_color || defaultConfig.accent_color, set: (v) => { config.accent_color = v; window.elementSdk.setConfig({ accent_color: v }); } }
+      ],
+      borderables: [],
+      fontEditable: {
+        get: () => config.font_family || defaultConfig.font_family,
+        set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); }
+      },
+      fontSizeable: {
+        get: () => config.font_size || defaultConfig.font_size,
+        set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); }
+      }
+    }),
+    mapToEditPanelValues: (config) => new Map([
+      ["main_title", config.main_title || defaultConfig.main_title]
+    ])
+  });
+}
+// ====== KẾT NỐI GOOGLE SHEET ======
+const API_URL = "https://script.google.com/macros/s/AKfycby_lAm7dYk1dh0m3S2PPtEjqUU72YrCX9Xj--67OBJ16136cBJ72ZxUdV5ZaoKpK7c/exec";
+
+// ====== HÀM LƯU ======
+async function saveData(data) {
+  try {
+    const res = await fetch(API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8" // 🔥 FIX LỖI CORS
+      },
+      body: JSON.stringify({
+        action: "save",
+        ...data
+      })
+    });
+
+    const result = await res.json();
+    console.log("SERVER:", result);
+
+    if (result.error) {
+      alert("❌ " + result.error);
+      return false;
+    }
+
+    alert("🌸 Lưu thành công!");
+    return true;
+
+  } catch (err) {
+    console.error("Lỗi:", err);
+    alert("❌ Không kết nối được Google Sheet!");
+    return false;
+  }
+}
+// ===================== INIT =====================
+initDefaultStudents();
+loadData();
+
+lucide.createIcons();
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9debf4adf58e3def',t:'MTc3MzkxNzg0Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();<script>
+// ===== API =====
+const API_URL = "https://script.google.com/macros/s/AKfycby_lAm7dYk1dh0m3S2PPtEjqUU72YrCX9Xj--67OBJ16136cBJ72ZxUdV5ZaoKpK7c/exec";
+
+// ===== HÀM LƯU =====
+async function saveData(data) {
+  try {
+    const res = await fetch(API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8"
+      },
+      body: JSON.stringify({
+        action: "save",
+        ...data
+      })
+    });
+
+    const result = await res.json();
+    console.log(result);
+
+    if (result.error) {
+      alert("❌ " + result.error);
+      return;
+    }
+
+    alert("🌸 Lưu thành công!");
+
+  } catch (err) {
+    console.error(err);
+    alert("❌ Lỗi kết nối!");
+  }
+}
+
+// ===== NÚT LƯU =====
+function doSave() {
+  const checked = document.querySelectorAll("input[type=checkbox]:checked").length;
+
+  const data = {
+    date: new Date().toISOString().split("T")[0],
+    studentId: 1,
+    name: "Test",
+    gender: "Nam",
+    criteria: checked,
+    flower: checked >= 8 ? 1 : 0,
+    locked: true
+  };
+
+  saveData(data);
+}
+</script><button onclick="doSave()" style="
+position: fixed;
+bottom: 20px;
+right: 20px;
+padding: 12px;
+background: pink;
+border-radius: 10px;
+border: none;
+">
+💾 Lưu ngày
+</button>
+</body>
+</html>
